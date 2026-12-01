@@ -25,14 +25,32 @@ añade AirPlay y Picture-in-Picture a floatplane.com. Todo el código vive en es
 
 ## Estado
 
+El detalle (roadmap, registro de cambios, decisiones) vive en `ESTADO.md`, que es el documento vivo.
+
+- Versión publicada: **2.0.2** (repo en ajmediamex desde el 21-oct-2026).
 - v1 (reemplazo por reproductor nativo) probada por el usuario: funciona.
-- v2.0.0 (modo enhance con AirPlay/PiP sobre el reproductor de Floatplane) sin probar todavía
-  en la página real. El reproductor original se detecta de forma genérica (el `<video>` más grande).
+- v2 (2.0.0 a 2.0.2, modo enhance con AirPlay/PiP sobre el reproductor de Floatplane) **sin probar
+  en la página real**: solo se ha comprobado con `node --check`. Probarla requiere la sesión de
+  Floatplane del usuario.
+- El `<video>` original se detecta de forma genérica (el más grande). La barra de controles se detecta
+  por los botones del propio reproductor en los 100 px de abajo; el de pantalla completa (el de más a
+  la derecha) es la referencia.
+
+## Decisiones (no revertir sin consultar)
+
+- **Nunca detectar la barra de Floatplane por nombre de clase**: usa clases con hash
+  (p. ej. `_container_lmrdm_1`) que cambian entre versiones. Se detecta por sus botones.
+- **Conservar nuestro botón PiP** aunque la barra traiga uno parecido: ese puede venir de una
+  extensión de Safari del usuario. No quitarlo sin preguntar.
 
 ## Al cambiar el script
 
-- Subir `@version` en la cabecera (Tampermonkey solo actualiza si cambia).
-- Publicar con commit + `git push` a `main` en https://github.com/ajmediamex/floatplane-airplay
-  (`@updateURL`/`@downloadURL` apuntan al raw de `main`).
+- Rama nueva desde `main` y PR en borrador. **Nunca merge ni push a `main`** sin OK explícito:
+  llegar a `main` es publicar (`@updateURL`/`@downloadURL` apuntan al raw de `main` y Tampermonkey
+  actualiza desde ahí).
+- Subir `@version` en la cabecera cuando el cambio toca el script (Tampermonkey solo actualiza si
+  cambia). Un cambio que solo toca documentación no lo sube.
+- Actualizar `ESTADO.md` (registro de cambios, `version`, `actualizado`) en el mismo commit o PR.
+  `version` en `ESTADO.md` = `@version` del script.
 - Comprobar sintaxis con `node --check floatplane-native-airplay.user.js`.
 - Mantener textos de interfaz y comentarios en español.
