@@ -4,6 +4,8 @@ Userscript de Tampermonkey para Safari en macOS que añade AirPlay y Picture-in-
 al reproductor de [Floatplane](https://www.floatplane.com), con un modo opcional que usa
 el reproductor nativo de macOS.
 
+El estado del proyecto, el roadmap y el registro de cambios están en [ESTADO.md](ESTADO.md).
+
 ## Instalación
 
 1. Instala Tampermonkey en Safari.
@@ -13,6 +15,9 @@ el reproductor nativo de macOS.
 
 Tampermonkey buscará actualizaciones automáticamente en este repositorio (o a mano desde
 el panel de Tampermonkey → «Buscar actualizaciones»).
+
+¿Pegaste el código a mano en Tampermonkey? Esa copia no se actualiza sola: bórrala desde
+el panel de Tampermonkey y vuelve a instalar desde el enlace del paso 2.
 
 ## Uso
 
