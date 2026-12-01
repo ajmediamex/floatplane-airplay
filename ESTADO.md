@@ -42,7 +42,7 @@ La v1 (reemplazar el reproductor de Floatplane por un `<video>` nativo) sí la p
 
 ### 2026-12-01 — ESTADO.md como documento vivo
 
-El estado, el roadmap y la bitácora pasan a este archivo; el README queda como README normal y explica cómo reinstalar una copia pegada a mano.
+El estado, el roadmap y la bitácora pasan a este archivo; el README queda como README normal y explica cómo reinstalar una copia pegada a mano. La v2.0.2 publicada queda marcada con el tag `v2.0.2`.
 
 ### 2026-10-21 — v2.0.2: mudanza a ajmediamex
 
